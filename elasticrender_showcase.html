@@ -474,9 +474,9 @@
       <p>The same scene rendered from the four camera views in the demo above, at 1080p, against the two widely used CPU implementations of a GPU API.</p>
     </div>
     <div class="stat-row">
-      <div class="stat"><b>~59 fps</b><span>Average at 1080p across four views</span></div>
-      <div class="stat"><b>3.2-4.1×</b><span>Faster than SwiftShader</span></div>
-      <div class="stat"><b>2.1-3.6×</b><span>Faster than Lavapipe</span></div>
+      <div class="stat"><b>64.42 fps</b><span>ElasticRender average at 1080p across four views</span></div>
+      <div class="stat"><b>2.1-3.4×</b><span>Faster than SwiftShader · 2.82× average</span></div>
+      <div class="stat"><b>2.1-3.7×</b><span>Faster than Lavapipe · 3.01× average</span></div>
     </div>
     <div class="table-scroll">
       <table class="bench">
@@ -484,14 +484,15 @@
           <tr><th>View</th><th>SwiftShader*</th><th>Lavapipe</th><th>ElasticRender</th><th>vs SwiftShader</th><th>vs Lavapipe</th></tr>
         </thead>
         <tbody>
-          <tr><td>Camera 1 · West Approach</td><td>16.69 fps</td><td>17.06 fps</td><td class="er">61.64 fps</td><td>3.7×</td><td>3.6×</td></tr>
-          <tr><td>Camera 2 · Main Gate</td><td>16.26 fps</td><td>19.16 fps</td><td class="er">67.32 fps</td><td>4.1×</td><td>3.5×</td></tr>
-          <tr><td>Camera 3 · Upper Ward</td><td>15.53 fps</td><td>17.51 fps</td><td class="er">50.55 fps</td><td>3.3×</td><td>2.9×</td></tr>
-          <tr><td>Camera 4 · East View</td><td>17.89 fps</td><td>27.10 fps</td><td class="er">56.42 fps</td><td>3.2×</td><td>2.1×</td></tr>
+          <tr><td>Camera 1 · West Approach</td><td>22.12 fps</td><td>18.69 fps</td><td class="er">69.19 fps</td><td>3.1×</td><td>3.7×</td></tr>
+          <tr><td>Camera 2 · Main Gate</td><td>21.79 fps</td><td>21.60 fps</td><td class="er">73.10 fps</td><td>3.4×</td><td>3.4×</td></tr>
+          <tr><td>Camera 3 · Upper Ward</td><td>21.19 fps</td><td>20.00 fps</td><td class="er">57.85 fps</td><td>2.7×</td><td>2.9×</td></tr>
+          <tr><td>Camera 4 · East View</td><td>27.62 fps</td><td>27.86 fps</td><td class="er">57.53 fps</td><td>2.1×</td><td>2.1×</td></tr>
+          <tr class="average"><td>Average</td><td>23.18 fps</td><td>22.04 fps</td><td class="er">64.42 fps</td><td>2.82×</td><td>3.01×</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Scene: 732k triangles with a 16k × 16k texture. Hardware: 8 physical cores on a single CCD of an AMD Ryzen 9 7945HX. These are local benchmark figures; the live demo above runs on AWS Lambda with its own budget and a 30 fps cap. *SwiftShader textures are capped in Vulkan API at 8k x 8k </p>
+    <p class="note">Scene: 732k triangles with a 16k × 16k texture. Hardware: 8 physical cores on a single CCD of an AMD Ryzen 9 7945HX. These are local 1080p benchmark figures using BC1 textures; the live demo above runs on AWS Lambda with its own budget and a 30 fps cap. *SwiftShader textures are capped in Vulkan API at 8k × 8k.</p>
   </section>
 
   <section class="content-section" id="telemetry-explained">
